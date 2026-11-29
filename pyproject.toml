@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "depinfeed-mcp"
+version = "0.1.0"
+description = "MCP server for DePINFeed x402 multi-chain telemetry and gas routing paid in USDC on Base"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0.0",
+    "x402",
+    "eth-account",
+    "httpx",
+    "python-dotenv",
+]
+
+[project.scripts]
+depinfeed-mcp = "depinfeed_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/depinfeed_mcp"]
