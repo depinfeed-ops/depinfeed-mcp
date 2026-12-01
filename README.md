@@ -1,3 +1,7 @@
+<!-- mcp-name: io.github.depinfeed-ops/depinfeed-mcp -->
+
+<!-- mcp-name: io.github.depinfeed-ops/depinfeed-mcp -->
+
 # depinfeed-mcp
 
 MCP server for **DePINFeed** multi-chain telemetry, gas routing, and DePIN health snapshots via **x402** USDC micropayments on **Base** (`eip155:8453`).

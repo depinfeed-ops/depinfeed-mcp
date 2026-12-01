@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.depinfeed-ops/depinfeed-mcp",
+  "title": "DePINFeed Telemetry & Gas Screener",
+  "description": "Live DePIN telemetry across 22 networks and multi-chain gas screening via x402 USDC on Base.",
+  "version": "0.1.1",
+  "repository": {
+    "url": "https://github.com/depinfeed-ops/depinfeed-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "depinfeed-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PAYER_PRIVATE_KEY",
+          "description": "EVM private key used to sign x402 USDC payments on Base (eip155:8453).",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "DEPINFEED_BASE_URL",
+          "description": "Optional override for the DePINFeed API base URL.",
+          "default": "https://api.depinfeed.com",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
