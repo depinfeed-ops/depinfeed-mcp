@@ -15,3 +15,6 @@ MCP server for **DePINFeed** multi-chain telemetry, gas routing, and DePIN healt
 
 ## Setup
 Set `PAYER_PRIVATE_KEY` (funded with Base USDC) and optionally `DEPINFEED_API_URL` (default `https://api.depinfeed.com`).
+
+## Directory Listing
+- [Glama](https://glama.ai/mcp/servers/depinfeed-ops/depinfeed-mcp)
