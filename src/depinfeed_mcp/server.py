@@ -16,7 +16,7 @@ load_dotenv()
 DEFAULT_API_URL = "https://api.depinfeed.com"
 DEFAULT_NETWORK = "eip155:8453"
 
-mcp = MCPServer("DePINFeed")
+mcp = MCPServer("DePINFeed", version="0.1.2")
 
 
 def _build_x402_client() -> tuple[x402HttpxClient, str]:
