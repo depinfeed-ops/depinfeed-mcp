@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package
+        run: uv pip install --system .
+
+      - name: Verify MCP stdio initialize and tools/list
+        run: |
+          python3 - << 'PY'
+          import json
+          import subprocess
+
+          proc = subprocess.Popen(
+              ["depinfeed-mcp"],
+              stdin=subprocess.PIPE,
+              stdout=subprocess.PIPE,
+              stderr=subprocess.PIPE,
+              text=True,
+          )
+
+          messages = [
+              {
+                  "jsonrpc": "2.0",
+                  "id": 1,
+                  "method": "initialize",
+                  "params": {
+                      "protocolVersion": "2024-11-05",
+                      "capabilities": {},
+                      "clientInfo": {"name": "ci-smoke-test", "version": "0.1.2"},
+                  },
+              },
+              {"jsonrpc": "2.0", "method": "notifications/initialized"},
+              {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+          ]
+
+          assert proc.stdin is not None and proc.stdout is not None
+          for msg in messages:
+              proc.stdin.write(json.dumps(msg) + "\n")
+          proc.stdin.flush()
+
+          init_resp = json.loads(proc.stdout.readline())
+          tools_resp = json.loads(proc.stdout.readline())
+          proc.stdin.close()
+          proc.terminate()
+          proc.wait(timeout=5)
+
+          assert init_resp["result"]["serverInfo"]["name"] == "DePINFeed", init_resp
+          assert init_resp["result"]["serverInfo"]["version"] == "0.1.2", init_resp
+
+          tool_names = {t["name"] for t in tools_resp["result"]["tools"]}
+          expected = {
+              "get_telemetry_summary",
+              "get_telemetry_batch",
+              "get_gas_screener",
+              "get_depin_health",
+              "compare_networks",
+          }
+          assert tool_names == expected, f"Unexpected tools: {tool_names}"
+          print("CI smoke test passed:", sorted(tool_names))
+          PY
