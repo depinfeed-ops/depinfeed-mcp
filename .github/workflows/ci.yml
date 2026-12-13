@@ -17,22 +17,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10.4.0
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install package
-        run: uv pip install --system .
+      - name: Create venv and install package
+        run: |
+          uv venv --python ${{ matrix.python-version }}
+          uv pip install --python .venv/bin/python .
 
       - name: Verify MCP stdio initialize and tools/list
         run: |
-          python3 - << 'PY'
+          .venv/bin/python - << 'PY'
           import json
           import subprocess
 
           proc = subprocess.Popen(
-              ["depinfeed-mcp"],
+              [".venv/bin/depinfeed-mcp"],
               stdin=subprocess.PIPE,
               stdout=subprocess.PIPE,
               stderr=subprocess.PIPE,
