@@ -18,3 +18,23 @@ Set `PAYER_PRIVATE_KEY` (funded with Base USDC) and optionally `DEPINFEED_API_UR
 
 ## Directory Listing
 - [Glama](https://glama.ai/mcp/servers/depinfeed-ops/depinfeed-mcp)
+![[CI](https://github.com/depinfeed-ops/depinfeed-mcp/actions/workflows/ci.yml/badge.svg)(https://github.com/depinfeed-ops/depinfeed-mcp/actions/workflows/ci.yml)
+
+## Quick Start (x402 on Base)
+
+Requires a funded Base (`eip155:8453`) wallet with USDC for paid tool calls.
+
+```json
+{
+  "mcpServers": {
+    "depinfeed": {
+      "command": "uvx",
+      "args": ["depinfeed-mcp"],
+      "env": {
+        "PAY_PRIVATE_KEY": "0xYOUR_WALLET_PRIVATE_KEY",
+        "DEPINFEED_API_URL": "https://api.depinfeed.com"
+      }
+    }
+  }
+}
+```
