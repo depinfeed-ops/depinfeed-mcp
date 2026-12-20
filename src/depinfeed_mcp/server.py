@@ -25,7 +25,7 @@ PAID_ENDPOINT_PRICES_USD = {
     "batch": 0.05,
 }
 
-mcp = MCPServer("DePINFeed", version="0.1.3")
+mcp = MCPServer("DePINFeed", version="0.1.4")
 
 
 def _api_base_url() -> str:
