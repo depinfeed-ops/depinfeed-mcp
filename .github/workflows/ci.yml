@@ -68,7 +68,7 @@ jobs:
           proc.wait(timeout=5)
 
           assert init_resp["result"]["serverInfo"]["name"] == "DePINFeed", init_resp
-          assert init_resp["result"]["serverInfo"]["version"] == "0.1.2", init_resp
+          assert init_resp["result"]["serverInfo"]["version"] == "0.1.4", init_resp
 
           tool_names = {t["name"] for t in tools_resp["result"]["tools"]}
           expected = {
