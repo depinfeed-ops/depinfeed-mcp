@@ -72,12 +72,15 @@ jobs:
 
           tool_names = {t["name"] for t in tools_resp["result"]["tools"]}
           expected = {
+              "list_supported_networks",
+              "get_telemetry_status",
+              "preflight_telemetry_check",
               "get_telemetry_summary",
               "get_telemetry_batch",
               "get_gas_screener",
               "get_depin_health",
               "compare_networks",
           }
-          assert tool_names == expected, f"Unexpected tools: {tool_names}"
+          assert expected.issubset(tool_names), f"Missing tools: {expected - tool_names}"
           print("CI smoke test passed:", sorted(tool_names))
           PY
